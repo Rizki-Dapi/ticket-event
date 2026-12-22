@@ -23,7 +23,7 @@ class DevToken extends Command
         $user = User::where('email', $this->argument('email'))->first();
 
         if (! $user) {
-            $this->error('User not found: ' . $this->argument('email'));
+            $this->error('User not found: '.$this->argument('email'));
 
             return self::FAILURE;
         }

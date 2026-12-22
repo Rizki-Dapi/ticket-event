@@ -56,7 +56,7 @@ class ManualTestSeeder extends Seeder
 
         $this->command?->table(
             ['Role', 'Email', 'Password', 'ID'],
-            collect([$admin, $organizer, $organizer2, $customer, $customer2])->map(fn(User $u) => [
+            collect([$admin, $organizer, $organizer2, $customer, $customer2])->map(fn (User $u) => [
                 $u->role?->name?->value,
                 $u->email,
                 'password',
@@ -199,8 +199,8 @@ class ManualTestSeeder extends Seeder
 
         Payment::factory()->create([
             'order_id' => $order->id,
-            'provider_ref' => 'cs_seed_' . $order->id,
-            'provider_payment_id' => 'pi_seed_' . $order->id,
+            'provider_ref' => 'cs_seed_'.$order->id,
+            'provider_payment_id' => 'pi_seed_'.$order->id,
             'amount' => $order->total_amount,
             'currency' => 'idr',
             'status' => StatusPaymentEnum::PAID,

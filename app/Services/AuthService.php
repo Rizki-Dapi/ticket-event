@@ -66,14 +66,14 @@ class AuthService
         $deviceToken = $credentials['device_token'] ?? null;
 
         if ($deviceToken) {
-            $cacheKey = 'trusted_device:' . $user->id . ':' . hash('sha256', $deviceToken);
+            $cacheKey = 'trusted_device:'.$user->id.':'.hash('sha256', $deviceToken);
 
             if (Cache::get($cacheKey)) {
                 return $this->authenticatedLogin($user);
             }
         }
 
-        $cooldownKey = 'login_otp_cooldown:' . $user->id;
+        $cooldownKey = 'login_otp_cooldown:'.$user->id;
 
         if (Cache::has($cooldownKey)) {
             throw new InvalidCredentialException(
@@ -96,7 +96,7 @@ class AuthService
     {
         $user = $this->consumeOtp('login_verification:', $verificationToken, $otp);
 
-        Cache::forget('login_otp_cooldown:' . $user->id);
+        Cache::forget('login_otp_cooldown:'.$user->id);
 
         // The OTP was e-mailed to the user, so it also proves ownership of the address.
         $this->markEmailAsVerified($user);
@@ -242,7 +242,7 @@ class AuthService
         );
 
         Cache::put(
-            'login_verification:' . hash('sha256', $verificationToken),
+            'login_verification:'.hash('sha256', $verificationToken),
             [
                 'user_id' => $user->id,
                 'otp_hash' => Hash::make($otp),
@@ -252,7 +252,7 @@ class AuthService
         );
 
         Cache::put(
-            'login_otp_cooldown:' . $user->id,
+            'login_otp_cooldown:'.$user->id,
             true,
             now()->addSeconds(60)
         );
@@ -271,7 +271,7 @@ class AuthService
         );
 
         Cache::put(
-            'registration_verification:' . hash('sha256', $verificationToken),
+            'registration_verification:'.hash('sha256', $verificationToken),
             [
                 'user_id' => $user->id,
                 'otp_hash' => Hash::make($otp),
@@ -287,7 +287,7 @@ class AuthService
      */
     private function consumeOtp(string $keyPrefix, string $verificationToken, string $otp): User
     {
-        $verificationKey = $keyPrefix . hash('sha256', $verificationToken);
+        $verificationKey = $keyPrefix.hash('sha256', $verificationToken);
         $verification = Cache::get($verificationKey);
 
         if (! $verification) {
@@ -346,7 +346,7 @@ class AuthService
         $deviceToken = Str::random(64);
 
         Cache::put(
-            'trusted_device:' . $user->id . ':' . hash('sha256', $deviceToken),
+            'trusted_device:'.$user->id.':'.hash('sha256', $deviceToken),
             true,
             now()->addDays(30)
         );

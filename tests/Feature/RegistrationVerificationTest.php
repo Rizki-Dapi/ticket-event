@@ -87,7 +87,7 @@ it('verifies the registration OTP and logs the user in', function () {
     expect(User::where('email', 'new.user@example.com')->firstOrFail()->email_verified_at)->not->toBeNull();
 
     $this->withHeaders([
-        'Authorization' => 'Bearer ' . $response->json('data.access_token'),
+        'Authorization' => 'Bearer '.$response->json('data.access_token'),
         'Accept' => 'application/json',
     ])->getJson('/api/auth/me')->assertOk()->assertJsonPath('data.user.email', 'new.user@example.com');
 });
